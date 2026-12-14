@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FFF8EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="小狗" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>小狗 🐶</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 小狗頭像 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="puppy" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#FFE7A3" />
+      <ellipse cx="22" cy="45" rx="11.5" ry="17.5" fill="#F3ECE1" transform="rotate(18 22 45)" />
+      <ellipse cx="78" cy="45" rx="11.5" ry="17.5" fill="#F3ECE1" transform="rotate(-18 78 45)" />
+      <ellipse cx="22" cy="44" rx="10.8" ry="16.8" fill="#fff" stroke="#3a2e25" stroke-width="2.6" transform="rotate(18 22 44)" />
+      <ellipse cx="78" cy="44" rx="10.8" ry="16.8" fill="#fff" stroke="#3a2e25" stroke-width="2.6" transform="rotate(-18 78 44)" />
+      <ellipse cx="50" cy="56" rx="29" ry="26" fill="#fff" stroke="#3a2e25" stroke-width="2.6" />
+      <circle cx="39" cy="54" r="3.4" fill="#3a2e25" />
+      <circle cx="61" cy="54" r="3.4" fill="#3a2e25" />
+      <circle cx="37.8" cy="52.6" r="1" fill="#fff" opacity=".85" />
+      <circle cx="59.8" cy="52.6" r="1" fill="#fff" opacity=".85" />
+      <ellipse cx="50" cy="62" rx="4.2" ry="3" fill="#3a2e25" />
+      <path d="M45 67 q5 4 10 0" fill="none" stroke="#3a2e25" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="32" cy="63" rx="5.2" ry="3.1" fill="#FFB3B3" opacity=".82" />
+      <ellipse cx="68" cy="63" rx="5.2" ry="3.1" fill="#FFB3B3" opacity=".82" />
+    </symbol>
+  </svg>
+
+  <div id="app">
+    <!-- 左側小幫手欄（平板橫向 & 電腦版顯示） -->
+    <aside class="sidebar" id="sidebar" aria-label="小狗小幫手">
+      <div class="side-card hero-card">
+        <button type="button" class="avatar hero-avatar" data-pet-puppy aria-label="摸摸小狗頭">
+          <svg><use href="#puppy" /></svg>
+        </button>
+        <div class="hero-info">
+          <div class="hero-title-row">
+            <span class="name" id="sideBotName">小狗</span>
+            <span class="pet-badge" id="petBadge" title="摸摸小狗次數">💛 0</span>
+          </div>
+          <div class="status-pill"><i class="dot" id="sideDot"></i><span id="sideStatus">在線上</span></div>
+          <p class="hero-sub">專屬咪的醫美日常小狗 🐶</p>
+        </div>
+      </div>
+
+      <div class="side-card widget-card" id="sideWeatherCard">
+        <div class="widget-head">
+          <span>⛅ 即時天氣</span>
+          <button type="button" class="mini-btn" data-locate>📍 更新定位</button>
+        </div>
+        <div class="widget-body" id="sideWeatherText">載入天氣中…</div>
+      </div>
+
+      <div class="side-card widget-card" id="sideWorkCard">
+        <div class="widget-head">
+          <span>🏥 上班陪伴</span>
+          <button type="button" class="mini-btn" id="sideOffToggle">🛋️ 休假切換</button>
+        </div>
+        <div class="widget-body" id="sideWorkText">中午 12:00 – 20:30</div>
+        <div class="work-progress" aria-hidden="true"><div class="work-progress-bar" id="workProgressBar"></div></div>
+      </div>
+
+      <div class="side-section-label">快速聊天話題</div>
+      <div class="side-chips" id="sideChips"></div>
+
+      <div class="side-footer">
+        <button type="button" class="side-foot-btn" data-toggle-theme aria-label="切換深淺色">
+          <span class="theme-icon">🌙</span><span>切換主題</span>
+        </button>
+        <button type="button" class="side-foot-btn" data-open-settings aria-label="打開設定">
+          <span>⚙️</span><span>小狗設定</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 右側主聊天區 -->
+    <div class="main-pane">
+      <header class="topbar">
+        <button type="button" class="avatar" data-pet-puppy aria-label="摸摸小狗頭">
+          <svg><use href="#puppy" /></svg>
+        </button>
+        <div class="who">
+          <div class="name" id="botName">小狗</div>
+          <div class="status"><i class="dot" id="dot"></i><span id="status">在線上</span></div>
+        </div>
+        <button type="button" class="icon-btn" id="btnTheme" data-toggle-theme aria-label="切換主題" title="切換日夜間模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.3 3a9 9 0 1 0 8.7 11.4 7.5 7.5 0 0 1-8.7-11.4Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1Zm10-7a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1ZM5 12a1 1 0 0 1-1 1H2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1Zm14.07-7.07a1 1 0 0 1 0 1.41l-1.41 1.42a1 1 0 1 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 0ZM7.76 16.24a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 1 1-1.41-1.41l1.41-1.42a1 1 0 0 1 1.42 0Zm11.31 2.83a1 1 0 0 1-1.41 0l-1.42-1.41a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1 0 1.41ZM7.76 7.76a1 1 0 0 1-1.42 0L4.93 6.34a1 1 0 1 1 1.41-1.41l1.42 1.41a1 1 0 0 1 0 1.42Z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnSettings" data-open-settings aria-label="設定">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Zm7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.3 7.3 0 0 0-1.69-.98l-.38-2.65A.49.49 0 0 0 14 2h-4a.49.49 0 0 0-.49.42l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.49.49 0 0 0 .12.64L4.57 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66a.49.49 0 0 0-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.25.42.49.42h4c.24 0 .45-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1.01c.22.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.66Z"/></svg>
+        </button>
+      </header>
+
+      <!-- 手機與平板直向精簡狀態列 -->
+      <div class="info-strip" id="infoStrip">
+        <button type="button" class="strip-pill" id="stripWeather" data-locate title="點我更新目前定位天氣">⛅ 天氣載入中</button>
+        <button type="button" class="strip-pill" id="stripWork" title="點我切換休假模式">🏥 12:00–20:30</button>
+      </div>
+
+      <main id="chat" aria-live="polite"></main>
+
+      <button type="button" class="scroll-btn" id="btnScrollDown" hidden aria-label="回到最新訊息">
+        ↓ <span id="unreadBadge" hidden></span>
+      </button>
+
+      <div class="chips-wrap">
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <!-- 快捷注音與表情貼 -->
+      <div class="sticker-tray" id="stickerTray" hidden role="region" aria-label="快速暗號與貼圖">
+        <button type="button" class="sticker-item" data-send="ㄊㄨㄛ">ㄊㄨㄛ</button>
+        <button type="button" class="sticker-item" data-send="ㄋㄨㄛ">ㄋㄨㄛ</button>
+        <button type="button" class="sticker-item" data-send="抱抱 🥹">抱抱 🥹</button>
+        <button type="button" class="sticker-item" data-send="想你 🐶">想你 🐶</button>
+        <button type="button" class="sticker-item" data-send="今天好累">今天好累</button>
+        <button type="button" class="sticker-item" data-send="笑死">笑死</button>
+        <button type="button" class="sticker-item" data-send="好ㄛ">好ㄛ</button>
+        <button type="button" class="sticker-item" data-send="晚安 🌙">晚安 🌙</button>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <button type="button" class="tool-btn" id="btnStickers" aria-label="常用暗號與貼圖" aria-expanded="false">🐶</button>
+        <textarea id="input" rows="1" placeholder="跟小狗說話…" enterkeyhint="send"></textarea>
+        <button type="submit" id="send" aria-label="送出">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M3.4 20.4 21.85 12.5a.55.55 0 0 0 0-1L3.4 3.6a.5.5 0 0 0-.69.6L5 11l9 1-9 1-2.29 6.8a.5.5 0 0 0 .69.6Z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 設定 -->
+  <div class="sheet-wrap" id="settings" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h3 id="settingsTitle">小狗設定</h3>
+        <button class="icon-btn" data-close aria-label="關閉">✕</button>
+      </div>
+
+      <section>
+        <div class="row-info">
+          <span>目前大腦</span><b id="providerInfo">—</b>
+        </div>
+        <div class="row-info">
+          <span>時事資料</span>
+          <span class="row-val">
+            <b id="feedInfo">—</b>
+            <button type="button" class="mini-btn" id="btnRefreshFeed">重新載入</button>
+          </span>
+        </div>
+        <div class="row-info">
+          <span>天氣定位</span>
+          <span class="row-val">
+            <b id="weatherInfo">預設城市</b>
+            <button type="button" class="mini-btn" id="btnLocate" data-locate>📍 定位更新</button>
+          </span>
+        </div>
+        <div class="row-info">
+          <span>固定作息</span><b>中午 12:00 上班 · 20:30 下班</b>
+        </div>
+      </section>
+
+      <section>
+        <label>外觀與閱讀</label>
+        <div class="appearance-grid">
+          <div class="seg-row">
+            <span class="seg-label">主題模式</span>
+            <div class="segmented" role="group" aria-label="主題模式">
+              <button type="button" data-theme-opt="auto">跟隨系統</button>
+              <button type="button" data-theme-opt="light">奶油白天</button>
+              <button type="button" data-theme-opt="dark">晚安深色</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="seg-label">文字大小</span>
+            <div class="segmented" role="group" aria-label="文字大小">
+              <button type="button" data-font-opt="sm">小</button>
+              <button type="button" data-font-opt="md">標準</button>
+              <button type="button" data-font-opt="lg">大</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <label for="workplace">上班地點 / 商圈 <small>（推薦附近店家用）</small></label>
+        <input id="workplace" placeholder="例如：大安區忠孝復興診所附近、中山區..." spellcheck="false" />
+      </section>
+
+      <section>
+        <label for="geminiKey">Gemini API Key <small>（填了能 1 秒極速秒回＋即時聯網）</small></label>
+        <div class="inline">
+          <input id="geminiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+          <button class="btn" id="btnTestKey" type="button">測試</button>
+        </div>
+        <p class="hint">⚡ <b>推薦申請（完全免費）：</b> 填入後回覆速度提高 10 倍（約 1 秒內秒回），還能即時搜尋！申請：<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></p>
+      </section>
+
+      <details>
+        <summary>進階：自訂 AI（OpenRouter / Groq / OpenAI…）</summary>
+        <label for="customUrl">API 網址</label>
+        <input id="customUrl" placeholder="https://openrouter.ai/api/v1" spellcheck="false" />
+        <label for="customKey">API Key</label>
+        <input id="customKey" type="password" placeholder="sk-..." spellcheck="false" />
+        <label for="customModel">模型名稱</label>
+        <input id="customModel" placeholder="例如 openai/gpt-4o-mini" spellcheck="false" />
+      </details>
+
+      <section>
+        <label for="memories">小狗要記得的事 <small>（一行一件）</small></label>
+        <textarea id="memories" rows="4" placeholder="例如：咪不吃香菜&#10;咪最近在準備N2考試"></textarea>
+      </section>
+
+      <section class="actions">
+        <button class="btn primary" id="btnSave" type="button">儲存</button>
+        <button class="btn" id="btnLink" type="button">複製設定連結</button>
+        <button class="btn danger" id="btnClear" type="button">清除聊天紀錄</button>
+      </section>
+      <p class="hint">「複製設定連結」會把上面的 key 一起放進連結，傳給女朋友打開就自動設定好（請私訊傳，不要公開）。</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="data/feed.js" onerror="void 0"></script>
+  <script src="js/persona.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
